@@ -3,6 +3,8 @@
   "name": "Netflix Auto Skip",
   "version": "1.0.0",
   "description": "Automatically skips intros, recaps, and outros on Netflix",
+  "author": "Aman (amankumar.ai)",
+  "homepage_url": "https://amankumar.ai",
   "permissions": ["storage"],
   "host_permissions": ["*://*.netflix.com/*"],
   "content_scripts": [

@@ -12,6 +12,12 @@ A Chrome extension that automatically skips intros, recaps, and outros on Netfli
 
 ## Installation
 
+### From Chrome Web Store
+
+Coming soon!
+
+### Manual Installation (Developer Mode)
+
 1. Clone or download this repository
 2. Open Chrome and go to `chrome://extensions/`
 3. Enable "Developer mode" (toggle in top right)
@@ -24,13 +30,28 @@ The extension runs automatically on Netflix. Click the extension icon to toggle 
 
 ## How It Works
 
-The extension uses a MutationObserver to detect when skip buttons appear on the Netflix player, then automatically clicks them. It checks for various Netflix UI elements including:
+The extension uses a MutationObserver to detect when skip buttons appear on the Netflix player, then automatically clicks them. It monitors for various Netflix UI elements including:
 
-- `[data-uia="player-skip-intro"]`
-- `[data-uia="player-skip-recap"]`
-- `[data-uia="next-episode-seamless-button"]`
-- And more...
+- Skip Intro button
+- Skip Recap button
+- Next Episode / Skip Outro button
+- "Are you still watching?" continue button
+
+## Privacy
+
+This extension:
+- Does NOT collect any personal data
+- Does NOT track browsing history
+- Does NOT send any data to external servers
+- Only stores your on/off preference locally
+
+See [PRIVACY.md](PRIVACY.md) for the full privacy policy.
+
+## Author
+
+**Aman**
+[amankumar.ai](https://amankumar.ai)
 
 ## License
 
-MIT
+MIT License - see [LICENSE](LICENSE) for details.
