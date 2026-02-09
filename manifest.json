@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Netflix Auto Skip",
-  "version": "1.0.0",
-  "description": "Automatically skips intros, recaps, and outros on Netflix",
+  "name": "Netflix & Hotstar Auto Skip",
+  "version": "1.0.1",
+  "description": "Automatically skips intros, recaps, and outros on Netflix and Hotstar",
   "author": "Aman (amankumar.ai)",
   "homepage_url": "https://amankumar.ai",
   "permissions": [
@@ -27,14 +27,14 @@
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
-      "16": "icons/icon16.png",
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
+      "16": "icons/16.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
     }
   },
   "icons": {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
   }
 }

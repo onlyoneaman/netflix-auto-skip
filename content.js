@@ -32,15 +32,52 @@ const CHECK_INTERVAL = 1000; // Check every second
 let isEnabled = true;
 
 // Load enabled state from storage
-chrome.storage.sync.get(['enabled'], (result) => {
-  isEnabled = result.enabled !== false; // Default to true
-});
+// Check if we are on Netflix or Hotstar
+const isNetflix = window.location.hostname.includes('netflix.com');
+const isHotstar = window.location.hostname.includes('hotstar.com');
+
+// Load settings from storage
+chrome.storage.sync.get(
+  ['enabled', 'netflixEnabled', 'hotstarEnabled', 'snoozeUntil'],
+  (result) => {
+    const now = Date.now();
+
+    // Global Master Switch
+    isEnabled = result.enabled !== false;
+
+    // Site Specific Switch
+    if (isNetflix && result.netflixEnabled === false) isEnabled = false;
+    if (isHotstar && result.hotstarEnabled === false) isEnabled = false;
+
+    // Snooze Check
+    if (result.snoozeUntil && result.snoozeUntil > now) {
+      console.log(`[Auto Skip] Snoozed until ${new Date(result.snoozeUntil).toLocaleTimeString()}`);
+      isEnabled = false;
+    }
+
+    console.log(`[Auto Skip] Enabled: ${isEnabled} (Netflix: ${isNetflix}, Hotstar: ${isHotstar})`);
+  }
+);
 
 // Listen for changes from popup
 chrome.storage.onChanged.addListener((changes) => {
-  if (changes.enabled) {
-    isEnabled = changes.enabled.newValue;
-  }
+  chrome.storage.sync.get(
+    ['enabled', 'netflixEnabled', 'hotstarEnabled', 'snoozeUntil'],
+    (result) => {
+      const now = Date.now();
+      let newEnabled = result.enabled !== false;
+
+      if (isNetflix && result.netflixEnabled === false) newEnabled = false;
+      if (isHotstar && result.hotstarEnabled === false) newEnabled = false;
+
+      if (result.snoozeUntil && result.snoozeUntil > now) {
+        newEnabled = false;
+      }
+
+      isEnabled = newEnabled;
+      console.log('[Auto Skip] State updated:', isEnabled);
+    }
+  );
 });
 
 function clickSkipButtons() {
@@ -72,9 +109,9 @@ function clickSkipButtons() {
         lowerText === 'skip intro' ||
         lowerText === 'skip recap'
       ) {
-         console.log('[Auto Skip] Clicking button by text:', text);
-         btn.click();
-         return;
+        console.log('[Auto Skip] Clicking button by text:', text);
+        btn.click();
+        return;
       }
     }
   }
