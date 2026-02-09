@@ -5,12 +5,22 @@
   "description": "Automatically skips intros, recaps, and outros on Netflix",
   "author": "Aman (amankumar.ai)",
   "homepage_url": "https://amankumar.ai",
-  "permissions": ["storage"],
-  "host_permissions": ["*://*.netflix.com/*"],
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.netflix.com/*",
+    "*://*.hotstar.com/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["*://*.netflix.com/*"],
-      "js": ["content.js"],
+      "matches": [
+        "*://*.netflix.com/*",
+        "*://*.hotstar.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],

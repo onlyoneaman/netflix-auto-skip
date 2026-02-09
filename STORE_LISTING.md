@@ -6,38 +6,41 @@ Use this content when submitting to the Chrome Web Store.
 
 ## Short Description (132 chars max)
 
-Automatically skips Netflix intros, recaps, outros, and "Are you still watching?" prompts. Binge smarter.
+Automate your binge. Instantly skip intros, recaps, and "Are you still watching?" prompts on Netflix & Hotstar.
 
 ---
 
 ## Detailed Description
 
-**Netflix Auto Skip** automatically clicks skip buttons on Netflix so you can binge without interruptions.
+**Binge faster and interruption-free with the ultimate auto-skipper for Netflix and Hotstar.**
 
-### Features
+**Netflix & Hotstar Auto Skip** is a lightweight, efficient browser extension designed to keep you immersed in your favorite shows. It automatically detects and clicks "Skip Intro," "Skip Recap," and "Next Episode" buttons the moment they appear.
 
-✓ **Skip Intro** — Automatically skips episode intros
-✓ **Skip Recap** — Skips "Previously on..." recaps
-✓ **Skip Outro** — Jumps to next episode when credits roll
-✓ **Continue Watching** — Dismisses "Are you still watching?" prompts
-✓ **Easy Toggle** — Click the extension icon to turn on/off
+### 🚀 Key Features
 
-### How It Works
+*   **Universal Auto-Skip**: Works seamlessly on **Netflix** and **Hotstar** (`hotstar.com`).
+*   **Skip Intros**: Bypasses opening credits instantly.
+*   **Skip Recaps**: Jumps past "Previously on..." summaries.
+*   **Auto-Play Next**: Automatically starts the next episode when credits roll.
+*   **No "Still Watching"**: Automatically handles "Are you still watching?" interruptions so your marathon never stops.
+*   **One-Click Toggle**: easily enable or disable the extension from the toolbar popup.
 
-The extension monitors Netflix for skip buttons and clicks them instantly when they appear. No configuration needed — just install and watch.
+### 🔒 Privacy-Focused
 
-### Privacy First
+We believe in keeping your browsing data yours.
+*   **No Tracking**: We do not collect, store, or sell any user data.
+*   **Permissions**: We strictly request permissions only for `netflix.com` and `hotstar.com` to detect the skip buttons.
+*   **Open Source**: Transparent code for your peace of mind.
 
-- No data collection
-- No analytics
-- No tracking
-- Works entirely offline
-- Open source
+### ⚡ How It Works
 
-### Permissions Explained
+Just install the extension and start streaming! The extension runs quietly in the background, monitoring the video player for specific skip buttons. When detected, it simulates a user click instantly.
 
-- **Netflix.com access** — Required to detect skip buttons
-- **Storage** — Saves your on/off preference only
+**Perfect for:**
+*   Binge-watching new series
+*   Rewatching classic sitcoms without repetitive intros
+*   Anime marathons
+*   K-Drama fans
 
 ---
 
@@ -55,20 +58,23 @@ English
 
 ## Screenshots Needed
 
-1. Netflix player showing "Skip Intro" being auto-clicked
-2. Extension popup with toggle switch
-3. Netflix player during credits showing auto-skip to next episode
+(Screenshots should be taken with the extension active)
+
+1.  **Netflix Player**: Showing the "Skip Intro" button event.
+2.  **Hotstar Player**: Showing the skip functionality in action on Hotstar.
+3.  **Extension Popup**: showing the "On/Off" toggle.
 
 ---
 
-## Promotional Images Needed
+## Promotional Images (Ready in `promotional/` folder)
 
-- Small tile: 440x280 px
-- Large tile: 920x680 px
-- Marquee: 1400x560 px
+*   **Marquee**: `promotional/marquee_1400x560.png`
+*   **Small Tile**: `promotional/small_tile_440x280.png`
+*   **Large Tile**: `promotional/large_tile_920x680.png`
 
 ---
 
-## Store Icon
+## Store Icon (Ready in `icons/` folder)
 
-128x128 px (already included in icons/icon128.png)
+*   128x128 px: `icons/icon128.png`
+

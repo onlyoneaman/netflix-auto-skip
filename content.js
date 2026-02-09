@@ -46,14 +46,35 @@ chrome.storage.onChanged.addListener((changes) => {
 function clickSkipButtons() {
   if (!isEnabled) return;
 
+  // 1. Try specific selectors first
   for (const selector of SKIP_SELECTORS) {
     const buttons = document.querySelectorAll(selector);
-
     for (const button of buttons) {
-      // Check if button is visible and clickable
       if (isElementVisible(button)) {
-        console.log('[Netflix Auto Skip] Clicking:', selector);
+        console.log('[Auto Skip] Clicking selector:', selector);
         button.click();
+        return; // Click one at a time to avoid conflicts
+      }
+    }
+  }
+
+  // 2. Fallback: Check for buttons with specific text (useful for Hotstar/others)
+  // Hotstar often uses generic classes but consistent text
+  const method2Buttons = document.querySelectorAll('button, div[role="button"], a');
+  for (const btn of method2Buttons) {
+    if (isElementVisible(btn)) {
+      const text = btn.innerText || btn.textContent || '';
+      const lowerText = text.toLowerCase();
+      // rigorous check to avoid false positives
+      if (
+        (lowerText.includes('skip') && (lowerText.includes('intro') || lowerText.includes('recap') || lowerText.includes('credits'))) ||
+        lowerText === 'skip' ||
+        lowerText === 'skip intro' ||
+        lowerText === 'skip recap'
+      ) {
+         console.log('[Auto Skip] Clicking button by text:', text);
+         btn.click();
+         return;
       }
     }
   }
